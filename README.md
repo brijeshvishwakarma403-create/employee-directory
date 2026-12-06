@@ -2,4 +2,4 @@
 
 A lightweight Node.js + Express web application for viewing and adding employees.
 
-Version: 1.0.0
+Version: 1.1.0
