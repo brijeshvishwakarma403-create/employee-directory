@@ -5,7 +5,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const HOST = process.env.HOST || '127.0.0.1';
 const APP_NAME = 'Employee Directory';
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.2.1';
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
