@@ -5,6 +5,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const HOST = process.env.HOST || '127.0.0.1';
 const APP_NAME = 'Employee Directory';
+const APP_VERSION = '1.0.0';
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
@@ -43,6 +44,7 @@ function renderPage(errorMessage = '') {
 <body>
   <header>
     <h1>${APP_NAME}</h1>
+    <span class="badge">v${APP_VERSION}</span>
   </header>
 
   <section class="card">
@@ -96,6 +98,10 @@ app.post('/employees', (req, res) => {
   res.redirect('/employees');
 });
 
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'ok', version: APP_VERSION });
+});
+
 app.listen(PORT, HOST, () => {
-  console.log(`${APP_NAME} listening on http://${HOST}:${PORT}`);
+  console.log(`${APP_NAME} v${APP_VERSION} listening on http://${HOST}:${PORT}`);
 });
